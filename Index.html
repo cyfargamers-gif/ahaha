@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun, Meriyani! 🎂✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display, Poppins, & Caveat (Tulisan Tangan) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Tone.js untuk efek suara lembut -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Poppins"', 'sans-serif'],
+                        handwriting: ['"Caveat"', 'cursive'],
+                    },
+                    colors: {
+                        cream: '#FFF9F5',
+                        blush: '#FFE4E6',
+                        roseSoft: '#FB7185',
+                        roseDeep: '#E11D48',
+                        goldWarm: '#D97706',
+                        ink: '#3F2E3E',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFF9F5;
+            color: #3F2E3E;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Animasi melayang lembut */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        /* Animasi kado bergetar */
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-3deg) scale(1); }
+            50% { transform: rotate(3deg) scale(1.05); }
+        }
+        .animate-wiggle {
+            animation: wiggle 1.5s ease-in-out infinite;
+        }
+
+        /* Animasi getar saat kode salah */
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shakeError 0.4s ease-in-out;
+        }
+
+        /* Animasi api lilin */
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+            25% { transform: scale(1.1, 0.9) rotate(2deg); opacity: 0.9; }
+            50% { transform: scale(0.95, 1.05) rotate(-1deg); opacity: 1; }
+            75% { transform: scale(1.05, 0.95) rotate(1deg); opacity: 0.85; }
+        }
+        .candle-flame {
+            animation: flicker 0.8s infinite alternate;
+            transform-origin: bottom center;
+        }
+
+        /* Efek Flip Card */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .flipped .transform-style-3d {
+            transform: rotateY(180deg);
+        }
+
+        /* Partikel Latar Belakang */
+        .floating-bg-item {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.4;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) scale(0.8) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.45; }
+            90% { opacity: 0.45; }
+            100% {
+                transform: translateY(-10vh) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Efek Polaroid */
+        .polaroid {
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .polaroid:hover {
+            transform: translateY(-8px) rotate(0deg) scale(1.03) !important;
+            box-shadow: 0 20px 25px -5px rgba(225, 29, 72, 0.15), 0 10px 10px -5px rgba(225, 29, 72, 0.08);
+            z-index: 10;
+        }
+
+        /* Animasi Amplop Love Letter */
+        .envelope-flap {
+            transform-origin: top center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s;
+        }
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+        .letter-paper {
+            transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .paper-lined {
+            background-image: repeating-linear-gradient(transparent, transparent 31px, #fce7f3 31px, #fce7f3 32px);
+            line-height: 32px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-rose-200 selection:text-rose-900">
+
+    <!-- Audio Latar Belakang -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="wave to earth.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Container Partikel Latar Belakang -->
+    <div id="bg-particles" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- 1. LAYAR PEMBUKA DENGAN KODE RAHASIA (OPENING SCREEN) -->
+    <div id="opening-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-rose-50 via-cream to-amber-50 px-6 text-center transition-all duration-700">
+        <div id="gift-card" class="max-w-md w-full bg-white/85 backdrop-blur-md p-8 sm:p-10 rounded-3xl shadow-xl border border-rose-100">
+            <div class="text-6xl sm:text-7xl mb-5 animate-wiggle select-none" id="gift-box">
+                🎁
+            </div>
+            <span class="inline-block px-3 py-1 bg-rose-100 text-rose-600 text-xs font-medium rounded-full mb-3 tracking-wide uppercase">
+                Special Delivery 🔒
+            </span>
+            <h1 class="font-serif text-2xl sm:text-3xl font-bold text-ink mb-3">
+                haii cantik, aku punya sesuatu untuk kamu
+            </h1>
+            <p class="text-sm sm:text-base text-gray-600 mb-6 leading-relaxed">
+                hari ini adalah hari yang sangatt spesial untuk sayangku ini, masukkan kode rahasianya dulu yaa ✨
+            </p>
+
+            <!-- Input Kode Rahasia -->
+            <div class="mb-4">
+                <input type="text" id="secret-code-input"
+                       inputmode="numeric"
+                       placeholder="Masukkan kode di sini..."
+                       onkeydown="if(event.key === 'Enter') checkCodeAndOpen()"
+                       class="w-full px-4 py-3 text-center text-ink font-medium tracking-widest bg-rose-50/70 border-2 border-rose-200 rounded-2xl focus:outline-none focus:border-rose-400 focus:bg-white transition-all placeholder:text-gray-400 placeholder:tracking-normal placeholder:font-normal">
+                <p id="code-error-msg" class="hidden text-rose-500 text-xs font-medium mt-2">
+                    Yahhh kodenya salah sayang, coba ingat-ingat lagi yaa 🙈
+                </p>
+                <p class="text-[11px] text-gray-400 mt-2">
+                    Clue: Tanggal spesial kita (6 digit angka) 🤍
+                </p>
+            </div>
+
+            <button onclick="checkCodeAndOpen()" class="w-full py-3.5 px-6 bg-gradient-to-r from-rose-400 to-rose-500 hover:from-rose-500 hover:to-rose-600 text-white font-medium rounded-2xl shadow-lg shadow-rose-200 transition-all transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2">
+                <span>Buka Kado</span>
+                <span>🎀</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- KONTEN UTAMA (Tersembunyi sebelum kado dibuka) -->
+    <main id="main-content" class="relative z-10 opacity-0 transition-opacity duration-1000 hidden">
+
+        <!-- Tombol Kontrol Musik Mengambang -->
+        <button id="music-toggle" onclick="toggleMusic()" class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-white/90 backdrop-blur-sm border border-rose-200 shadow-lg flex items-center justify-center text-lg hover:scale-105 active:scale-95 transition" title="Putar / Jeda Lagu">
+            🎵
+        </button>
+
+        <!-- 2. HERO SECTION & KUE ULANG TAHUN INTERAKTIF -->
+        <section class="min-h-screen flex flex-col items-center justify-center px-4 py-16 text-center relative">
+            <div class="max-w-2xl mx-auto w-full">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-rose-200 text-rose-500 text-xs sm:text-sm font-medium mb-6 shadow-sm">
+                    <span>✨</span>
+                    <span>Happy Birthday, My Favorite Person</span>
+                    <span>✨</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-6xl font-bold text-ink mb-4 leading-tight">
+                    Selamat Ulang Tahun Sayangku <br class="sm:hidden">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-amber-500 italic" id="partner-name">Meriyani</span> 🥳
+                </h1>
+
+                <p class="text-gray-600 text-sm sm:text-base max-w-lg mx-auto mb-10 leading-relaxed">
+                    Semoga diusia kamu yang menginjak dewasa ini, kamu selalu diberkahi hal baik, senyum manis kamu semakin lebar, dan kita selalu bareng² teruss sayang
+                </p>
+
+                <!-- Kue Ulang Tahun Interaktif (SVG + CSS) -->
+                <div class="bg-white/70 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-xl border border-rose-100 max-w-md mx-auto">
+                    <div class="relative w-48 h-48 mx-auto mb-4 flex items-end justify-center cursor-pointer" onclick="blowCandles()" title="Klik untuk tiup lilin!">
+                        <!-- Lilin & Api -->
+                        <div class="absolute top-4 flex gap-5 z-20" id="candles-container">
+                            <!-- Lilin 1 -->
+                            <div class="flex flex-col items-center">
+                                <div class="w-3.5 h-5 bg-gradient-to-t from-amber-500 via-yellow-300 to-white rounded-full candle-flame shadow-[0_0_12px_#fbbf24]"></div>
+                                <div class="w-2.5 h-10 bg-rose-300 rounded-t-sm border-b-2 border-rose-400"></div>
+                            </div>
+                            <!-- Lilin 2 (Tengah) -->
+                            <div class="flex flex-col items-center -mt-2">
+                                <div class="w-3.5 h-5 bg-gradient-to-t from-amber-500 via-yellow-300 to-white rounded-full candle-flame shadow-[0_0_12px_#fbbf24]"></div>
+                                <div class="w-2.5 h-12 bg-amber-300 rounded-t-sm border-b-2 border-amber-400"></div>
+                            </div>
+                            <!-- Lilin 3 -->
+                            <div class="flex flex-col items-center">
+                                <div class="w-3.5 h-5 bg-gradient-to-t from-amber-500 via-yellow-300 to-white rounded-full candle-flame shadow-[0_0_12px_#fbbf24]"></div>
+                                <div class="w-2.5 h-10 bg-pink-300 rounded-t-sm border-b-2 border-pink-400"></div>
+                            </div>
+                        </div>
+
+                        <!-- Badan Kue -->
+                        <div class="relative w-44 flex flex-col items-center">
+                            <!-- Lapisan Atas -->
+                            <div class="w-32 h-12 bg-rose-200 rounded-t-2xl relative overflow-hidden border-b-4 border-rose-300">
+                                <!-- Krim Meleleh -->
+                                <div class="absolute top-0 inset-x-0 h-4 bg-white rounded-t-2xl flex justify-around">
+                                    <div class="w-4 h-6 bg-white rounded-full -mt-1"></div>
+                                    <div class="w-5 h-7 bg-white rounded-full -mt-1"></div>
+                                    <div class="w-4 h-5 bg-white rounded-full -mt-1"></div>
+                                    <div class="w-5 h-6 bg-white rounded-full -mt-1"></div>
+                                </div>
+                            </div>
+                            <!-- Lapisan Bawah -->
+                            <div class="w-40 h-16 bg-rose-300 rounded-t-xl rounded-b-lg relative overflow-hidden shadow-md">
+                                <div class="absolute top-0 inset-x-0 h-4 bg-rose-100 flex justify-around">
+                                    <div class="w-5 h-6 bg-rose-100 rounded-full -mt-1"></div>
+                                    <div class="w-6 h-7 bg-rose-100 rounded-full -mt-1"></div>
+                                    <div class="w-5 h-5 bg-rose-100 rounded-full -mt-1"></div>
+                                    <div class="w-6 h-6 bg-rose-100 rounded-full -mt-1"></div>
+                                </div>
+                                <!-- Hiasan Hati -->
+                                <div class="absolute bottom-2 inset-x-0 flex justify-center gap-3 text-xs">
+                                    <span>🤍</span><span>✨</span><span>🤍</span>
+                                </div>
+                            </div>
+                            <!-- Piring Kue -->
+                            <div class="w-48 h-3 bg-amber-100 rounded-full shadow-sm border border-amber-200"></div>
+                        </div>
+                    </div>
+
+                    <div id="wish-status" class="min-h-[3rem] flex flex-col items-center justify-center">
+                        <button id="blow-btn" onclick="blowCandles()" class="px-6 py-2.5 bg-amber-400 hover:bg-amber-500 text-white font-medium rounded-full shadow-md shadow-amber-200 transition-all transform hover:scale-105 active:scale-95 text-sm flex items-center gap-2">
+                            <span>Tiup Lilinnya</span>
+                            <span>🎂</span>
+                        </button>
+                        <p id="wish-message" class="hidden text-rose-600 font-medium text-sm sm:text-base animate-pulse">
+                            yeayyy, make a wish yaa sayang, doa yang untuk kita, masa depan kita, dan doa doa baik lainnya 🤍
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll indicator -->
+            <div class="absolute bottom-6 animate-bounce text-rose-400 text-sm">
+                <span>Scroll ke bawah ya ↓</span>
+            </div>
+        </section>
+
+        <!-- 3. GALERI KENANGAN KITA (POLAROID - Format .jpeg) -->
+        <section class="py-16 px-4 max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-rose-500 text-xs font-semibold tracking-widest uppercase">Our Memories</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-1">Kenangan Kita 📸</h2>
+                <p class="text-gray-500 text-sm mt-2">Setiap momen sama kamu selalu jadi favoritku.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 px-2">
+                <!-- Polaroid 1 -->
+                <div class="polaroid bg-white p-4 pb-6 rounded-2xl shadow-lg border border-gray-100 -rotate-2">
+                    <div class="aspect-[4/3] w-full overflow-hidden rounded-xl bg-rose-50 mb-4">
+                        <img src="foto1.jpeg"
+                             onerror="this.src='https://placehold.co/600x450/FFE4E6/E11D48?text=Foto+1+(Awal+On+Cam)+%F0%9F%92%96'"
+                             alt="Kenangan 1" class="w-full h-full object-cover">
+                    </div>
+                    <p class="font-serif text-center text-ink font-medium text-base">"inget ga awal kita on cam, dan kamu masi malu liatin wajah kamu hahaha, lucuu yaa"</p>
+                    <p class="text-center text-xs text-gray-400 mt-1">Momen Spesial ✨</p>
+                </div>
+
+                <!-- Polaroid 2 -->
+                <div class="polaroid bg-white p-4 pb-6 rounded-2xl shadow-lg border border-gray-100 rotate-2">
+                    <div class="aspect-[4/3] w-full overflow-hidden rounded-xl bg-amber-50 mb-4">
+                        <img src="foto2.jpeg"
+                             onerror="this.src='https://placehold.co/600x450/FEF3C7/D97706?text=Foto+2+(Selalu+Cantik)+%E2%9C%A8'"
+                             alt="Kenangan 2" class="w-full h-full object-cover">
+                    </div>
+                    <p class="font-serif text-center text-ink font-medium text-base">"kamu yang selalu cantik kapanpun dan bagaimapun"</p>
+                    <p class="text-center text-xs text-gray-400 mt-1">Selalu Bahagia 🌸</p>
+                </div>
+
+                <!-- Polaroid 3 -->
+                <div class="polaroid bg-white p-4 pb-6 rounded-2xl shadow-lg border border-gray-100 -rotate-1 sm:col-span-2 lg:col-span-1 max-w-md mx-auto w-full">
+                    <div class="aspect-[4/3] w-full overflow-hidden rounded-xl bg-pink-50 mb-4">
+                        <img src="foto3.jpeg"
+                             onerror="this.src='https://placehold.co/600x450/FCE7F3/DB2777?text=Foto+3+(Duniaku)+%F0%9F%A5%B0'"
+                             alt="Kenangan 3" class="w-full h-full object-cover">
+                    </div>
+                    <p class="font-serif text-center text-ink font-medium text-base">"Happy Birthday sayangku cintaku dan apalagi kalau bukan duniaku"</p>
+                    <p class="text-center text-xs text-gray-400 mt-1">Forever & Always 🤍</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SURAT CINTA INTERAKTIF (AMPLOP LOVE LETTER) -->
+        <section id="love-letter-section" class="py-20 px-4 max-w-3xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-rose-500 text-xs font-semibold tracking-widest uppercase">A Special Note</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-1">aku punya sedikit surat dari hatiku untukmu</h2>
+                <p class="text-gray-500 text-sm mt-2">tolong dibaca yaa sayang, walau kmu gasuka longtext tapi yang ini aku mohon dibacaa, terimakasii</p>
+            </div>
+
+            <!-- Container Amplop -->
+            <div id="envelope-wrapper" class="max-w-md mx-auto cursor-pointer group" onclick="openLoveLetter()">
+                <div id="envelope-box" class="relative w-full h-60 sm:h-64 bg-rose-200 rounded-2xl shadow-xl border-2 border-rose-300 flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:-translate-y-1">
+                    <!-- Tutup Amplop (Flap) -->
+                    <div class="envelope-flap absolute top-0 left-0 w-full h-1/2 bg-rose-300 z-20 rounded-t-2xl shadow-sm" style="clip-path: polygon(0 0, 50% 100%, 100% 0);"></div>
+                    
+                    <!-- Lipatan Bawah Amplop -->
+                    <div class="absolute bottom-0 left-0 w-full h-3/5 bg-rose-100 z-10 rounded-b-2xl" style="clip-path: polygon(0 100%, 50% 25%, 100% 100%);"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-rose-200/50 to-transparent z-10 pointer-events-none"></div>
+
+                    <!-- Segel Hati -->
+                    <div id="wax-seal" class="relative z-30 w-14 h-14 bg-rose-500 rounded-full shadow-lg flex items-center justify-center text-2xl border-4 border-rose-200 animate-pulse group-hover:scale-110 transition-transform">
+                        ❤️
+                    </div>
+
+                    <span class="absolute bottom-4 z-20 text-xs font-medium text-rose-600 bg-white/80 px-3 py-1 rounded-full shadow-sm">
+                        Ketuk untuk membuka surat ✨
+                    </span>
+                </div>
+            </div>
+
+            <!-- Kertas Surat Estetik (Muncul setelah amplop dibuka) -->
+            <div id="letter-paper-container" class="hidden opacity-0 transform translate-y-6 transition-all duration-700 mt-4">
+                <div class="bg-[#FFFDF9] rounded-3xl p-6 sm:p-10 shadow-2xl border border-rose-200 relative overflow-hidden">
+                    <!-- Hiasan Sudut -->
+                    <div class="absolute top-4 right-5 text-3xl opacity-30 select-none">🌸</div>
+                    <div class="absolute bottom-4 left-5 text-2xl opacity-30 select-none">✨</div>
+
+                    <div class="flex items-center justify-between border-b border-rose-100 pb-4 mb-6">
+                        <span class="font-serif italic text-rose-500 text-sm sm:text-base">Untuk seseorang yang paling spesial,</span>
+                        <button onclick="closeLoveLetter()" class="text-xs text-gray-400 hover:text-rose-500 transition-colors px-2 py-1 rounded-lg hover:bg-rose-50">
+                            ✕ Tutup Amplop
+                        </button>
+                    </div>
+
+                    <!-- Isi Surat dengan Tipografi Tulisan Tangan -->
+                    <div class="paper-lined min-h-[220px] px-2">
+                        <p id="love-letter-text" class="font-handwriting text-2xl sm:text-[26px] text-ink whitespace-pre-line leading-[1.8] tracking-[0.02em] [word-spacing:0.12em]"></p>
+                        <span id="typing-cursor" class="inline-block w-0.5 h-6 bg-rose-500 animate-pulse align-middle ml-1"></span>
+                    </div>
+
+                    <div class="mt-8 pt-4 border-t border-rose-100 flex items-center justify-between">
+                        <span class="font-handwriting text-xl text-rose-500">Dengan penuh cinta, Aku ❤️</span>
+                        <button onclick="replayTyping()" class="text-xs text-rose-500 hover:text-rose-600 font-medium flex items-center gap-1 bg-rose-50 px-3 py-1.5 rounded-full transition-colors">
+                            <span>↻ Baca ulang</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ALASAN SAYANG KAMU (FLIP CARDS) -->
+        <section class="py-16 px-4 max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-rose-500 text-xs font-semibold tracking-widest uppercase">Tap to Flip</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-1">Alasan Aku Sayang Kamu 💖</h2>
+                <p class="text-gray-500 text-sm mt-2">Klik kartunya satu-satu ya!</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
+                <!-- Card 1 -->
+                <div class="perspective-1000 h-40 sm:h-44 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="transform-style-3d relative w-full h-full">
+                        <div class="backface-hidden absolute inset-0 bg-gradient-to-br from-rose-100 to-pink-50 rounded-2xl border border-rose-200 flex flex-col items-center justify-center p-4 shadow-sm">
+                            <span class="text-3xl mb-2">😵</span>
+                            <span class="font-serif font-bold text-rose-600 text-sm sm:text-base">Alasan #1</span>
+                        </div>
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 bg-white rounded-2xl border border-rose-200 flex items-center justify-center p-4 text-center shadow-md">
+                            <p class="text-xs sm:text-sm text-ink font-medium">kamu lucuu, aku suka kelucuan kamu sayang</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="perspective-1000 h-40 sm:h-44 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="transform-style-3d relative w-full h-full">
+                        <div class="backface-hidden absolute inset-0 bg-gradient-to-br from-amber-100 to-orange-50 rounded-2xl border border-amber-200 flex flex-col items-center justify-center p-4 shadow-sm">
+                            <span class="text-3xl mb-2">😓</span>
+                            <span class="font-serif font-bold text-amber-700 text-sm sm:text-base">Alasan #2</span>
+                        </div>
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 bg-white rounded-2xl border border-amber-200 flex items-center justify-center p-4 text-center shadow-md">
+                            <p class="text-xs sm:text-sm text-ink font-medium">aku suka pas kamu pakai tanktop hehe, tapi aku maunya cuman aku yang liatt😓</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="perspective-1000 h-40 sm:h-44 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="transform-style-3d relative w-full h-full">
+                        <div class="backface-hidden absolute inset-0 bg-gradient-to-br from-rose-100 to-pink-50 rounded-2xl border border-rose-200 flex flex-col items-center justify-center p-4 shadow-sm">
+                            <span class="text-3xl mb-2">🤍</span>
+                            <span class="font-serif font-bold text-rose-600 text-sm sm:text-base">Alasan #3</span>
+                        </div>
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 bg-white rounded-2xl border border-rose-200 flex items-center justify-center p-4 text-center shadow-md">
+                            <p class="text-xs sm:text-sm text-ink font-medium">aku suka suara kamu yang exited saat sama aku</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="perspective-1000 h-40 sm:h-44 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="transform-style-3d relative w-full h-full">
+                        <div class="backface-hidden absolute inset-0 bg-gradient-to-br from-amber-100 to-orange-50 rounded-2xl border border-amber-200 flex flex-col items-center justify-center p-4 shadow-sm">
+                            <span class="text-3xl mb-2">🫣</span>
+                            <span class="font-serif font-bold text-amber-700 text-sm sm:text-base">Alasan #4</span>
+                        </div>
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 bg-white rounded-2xl border border-amber-200 flex items-center justify-center p-4 text-center shadow-md">
+                            <p class="text-xs sm:text-sm text-ink font-medium">aku suka suara kamu saat manja dulu, dan sebenarnya aku kangen ituu huhu😿</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="perspective-1000 h-40 sm:h-44 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="transform-style-3d relative w-full h-full">
+                        <div class="backface-hidden absolute inset-0 bg-gradient-to-br from-rose-100 to-pink-50 rounded-2xl border border-rose-200 flex flex-col items-center justify-center p-4 shadow-sm">
+                            <span class="text-3xl mb-2">😛</span>
+                            <span class="font-serif font-bold text-rose-600 text-sm sm:text-base">Alasan #5</span>
+                        </div>
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 bg-white rounded-2xl border border-rose-200 flex items-center justify-center p-4 text-center shadow-md">
+                            <p class="text-xs sm:text-sm text-ink font-medium">apalagi kalau bukan kamu yang cantik, menawan, mempesona, WOW pokoknyamah</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="perspective-1000 h-40 sm:h-44 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="transform-style-3d relative w-full h-full">
+                        <div class="backface-hidden absolute inset-0 bg-gradient-to-br from-amber-100 to-orange-50 rounded-2xl border border-amber-200 flex flex-col items-center justify-center p-4 shadow-sm">
+                            <span class="text-3xl mb-2">❤️</span>
+                            <span class="font-serif font-bold text-amber-700 text-sm sm:text-base">Alasan #6</span>
+                        </div>
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 bg-white rounded-2xl border border-amber-200 flex items-center justify-center p-4 text-center shadow-md">
+                            <p class="text-xs sm:text-sm text-ink font-medium">karna itu kamu, aku suka kamu karna kamu sendiri</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. PENUTUP & KIRIM PELUK VIRTUAL -->
+        <footer class="py-20 px-4 text-center">
+            <div class="max-w-lg mx-auto bg-gradient-to-b from-white to-rose-50 p-8 sm:p-10 rounded-3xl shadow-xl border border-rose-100">
+                <div class="text-4xl mb-4 animate-float">🧸💕</div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink mb-3">
+                    Once Again, Happy Birthday!
+                </h2>
+                <p class="text-gray-600 text-sm sm:text-base mb-8">
+                    Terima kasih sudah lahir ke dunia dan jadi bagian paling indah di hidupku.
+                </p>
+
+                <button onclick="sendVirtualHug()" class="px-8 py-4 bg-gradient-to-r from-rose-400 to-pink-500 hover:from-rose-500 hover:to-pink-600 text-white font-medium rounded-full shadow-lg shadow-rose-200 transition-all transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2 mx-auto">
+                    <span>Kirim Peluk Virtual</span>
+                    <span>🫂💖</span>
+                </button>
+
+                <!-- Pesan Peluk Virtual (Pengganti alert) -->
+                <div id="hug-toast" class="mt-6 hidden p-4 bg-white rounded-2xl border border-rose-200 text-rose-600 text-sm font-medium shadow-sm transition-all">
+                    *Peluk erat dari jauh!* 🫂✨ Aku sayang kamu banget, hari ini dan seterusnya!
+                </div>
+            </div>
+
+            <p class="text-xs text-gray-400 mt-10">
+                Dibuat dengan penuh cinta ❤️
+            </p>
+        </footer>
+
+    </main>
+
+    <script>
+        // ============================================================
+        // PENGATURAN KODE RAHASIA
+        // ============================================================
+        const KODE_RAHASIA = "060626";
+
+        function checkCodeAndOpen() {
+            const inputEl = document.getElementById('secret-code-input');
+            const errorMsg = document.getElementById('code-error-msg');
+            const giftCard = document.getElementById('gift-card');
+            
+            const userInput = inputEl.value.trim();
+
+            if (userInput === KODE_RAHASIA) {
+                errorMsg.classList.add('hidden');
+                openGift();
+            } else {
+                errorMsg.classList.remove('hidden');
+                inputEl.classList.add('border-rose-500');
+                
+                // Efek getar saat kode salah
+                giftCard.classList.remove('animate-shake');
+                void giftCard.offsetWidth;
+                giftCard.classList.add('animate-shake');
+                inputEl.focus();
+            }
+        }
+
+        // --- 1. INISIALISASI PARTIKEL LATAR BELAKANG ---
+        function createBackgroundParticles() {
+            const container = document.getElementById('bg-particles');
+            const symbols = ['💖', '✨', '🌸', '🤍', '🎈'];
+            const count = 18;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-bg-item text-lg sm:text-2xl select-none';
+                el.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.animationDuration = (Math.random() * 10 + 12) + 's';
+                el.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(el);
+            }
+        }
+        createBackgroundParticles();
+
+        // --- 2. EFEK SUARA LEMBUT (TONE.JS) ---
+        function playChime() {
+            try {
+                if (typeof Tone !== 'undefined') {
+                    Tone.start();
+                    const synth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: "sine" },
+                        envelope: { attack: 0.05, decay: 0.3, sustain: 0.1, release: 1 }
+                    }).toDestination();
+                    synth.volume.value = -10;
+                    const now = Tone.now();
+                    synth.triggerAttackRelease(["C5", "E5", "G5"], "8n", now);
+                    synth.triggerAttackRelease(["C6"], "4n", now + 0.25);
+                }
+            } catch (e) {
+                console.log("Audio tidak dapat diputar:", e);
+            }
+        }
+
+        // --- 3. BUKA KADO (OPENING SCREEN) & PUTAR LAGU ---
+        function openGift() {
+            playChime();
+
+            // Putar lagu latar saat kado dibuka
+            const music = document.getElementById('bg-music');
+            if (music) {
+                music.volume = 0.6;
+                music.play().catch(err => console.log("Audio gagal diputar:", err));
+            }
+
+            // Confetti meriah
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#FB7185', '#FBBF24', '#F472B6', '#FFF1F2']
+                });
+            }
+
+            const openingScreen = document.getElementById('opening-screen');
+            const mainContent = document.getElementById('main-content');
+
+            openingScreen.style.opacity = '0';
+            openingScreen.style.transform = 'scale(1.05)';
+
+            setTimeout(() => {
+                openingScreen.style.display = 'none';
+                mainContent.classList.remove('hidden');
+                setTimeout(() => {
+                    mainContent.classList.remove('opacity-0');
+                }, 50);
+            }, 600);
+        }
+
+        // --- KONTROL PLAY / PAUSE LAGU ---
+        function toggleMusic() {
+            const music = document.getElementById('bg-music');
+            const btn = document.getElementById('music-toggle');
+            if (!music) return;
+
+            if (music.paused) {
+                music.play();
+                if (btn) btn.textContent = '🎵';
+            } else {
+                music.pause();
+                if (btn) btn.textContent = '🔇';
+            }
+        }
+
+        // --- 4. TIUP LILIN KUE ULANG TAHUN ---
+        let candlesBlown = false;
+        function blowCandles() {
+            if (candlesBlown) return;
+            candlesBlown = true;
+
+            playChime();
+
+            // Padamkan semua api lilin
+            const flames = document.querySelectorAll('.candle-flame');
+            flames.forEach(flame => {
+                flame.style.transition = 'all 0.4s ease-out';
+                flame.style.opacity = '0';
+                flame.style.transform = 'scale(0)';
+            });
+
+            // Sembunyikan tombol dan tampilkan pesan harapan
+            const blowBtn = document.getElementById('blow-btn');
+            const wishMsg = document.getElementById('wish-message');
+            if (blowBtn) blowBtn.classList.add('hidden');
+            if (wishMsg) wishMsg.classList.remove('hidden');
+
+            // Efek confetti meriah
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 90,
+                    spread: 75,
+                    origin: { y: 0.6 },
+                    colors: ['#FB7185', '#FBBF24', '#F472B6', '#FFF1F2']
+                });
+            }
+        }
+
+        // --- 5. EFEK MENGETIK & AMPLOP SURAT CINTA ---
+        const letterContent = `To my favorite person, Merry🤍
+
+Happy Birthday Sayang
+
+Aku mungkin bukan orang yang selalu bisa menyampaikan perasaan dengan kata kata yang indah. Kadang aku juga masih banyak kurangnya, masih sering salah dalam bersikap, dan mungkin belum selalu bisa menjadi seseorang yang kamu harapkan. Tapi ada satu hal yang ingin selalu kamu tahu, yaitu betapa berartinya kamu dalam hidupku.
+
+Terima kasih sudah hadir dan menjadi bagian dari hari hariku. Terima kasih karena sudah memberikan warna baru dalam hidupku, membuat hal hal sederhana terasa lebih menyenangkan, dan menjadi seseorang yang selalu ingin aku ceritakan tentang apa pun yang terjadi dalam hariku.
+
+Aku suka segala hal tentang kita. Mulai dari obrolan kecil yang nggak jelas, candaan sederhana, momen ketika kita saling bercerita, sampai hal hal kecil yang mungkin terlihat biasa saja, tetapi selalu punya tempat tersendiri di ingatanku.
+
+Aku tahu hubungan kita nggak akan selalu berjalan mulus. Akan ada perbedaan pendapat, kesalahpahaman, ego, dan hal hal yang mungkin membuat kita saling kecewa. Tapi aku berharap, sesulit apa pun keadaan yang kita hadapi, jangan sampai kita lupa alasan kenapa kita memilih untuk bersama.
+
+Aku nggak mencari hubungan yang sempurna, karena aku tahu kita berdua masih sama sama belajar. Aku hanya ingin kita menjadi dua orang yang ngga mudah menyerah satu sama lain. Kalau ada yang salah, mari kita perbaiki. Kalau ada yang terasa berat, mari kita bicarakan. Aku ingin kita belajar memahami, bukan sekadar ingin dimengerti.
+
+Maaf kalau selama ini aku belum selalu bisa menjadi pasangan yang baik. Maaf kalau ada perkataan atau sikapku yang pernah membuatmu sedih. Aku juga masih belajar menjadi seseorang yang lebih baik, bukan hanya untuk diriku sendiri, tetapi juga untuk hubungan yang sedang kita bangun.
+
+Sayang, aku ngga tahu akan seperti apa perjalanan kita ke depannya. Tapi aku berharap masih ada banyak cerita yang bisa kita buat bersama. Masih banyak hal yang ingin aku lakukan denganmu, banyak tawa yang ingin aku dengar, dan banyak momen sederhana yang ingin aku habiskan bersamamu.
+
+Kalau suatu hari nanti kamu merasa lelah, ingatlah bahwa kita adalah satu. Kita nggak harus selalu kuat setiap saat, dan kita nggak harus selalu baik baik saja. Yang penting, jangan berhenti saling mengusahakan.
+
+I love you, Merry. More than I can put into words.
+
+Terima kasih sudah menjadi kamu. Aku bersyukur bisa mengenalmu, menyayangimu, dan memiliki kesempatan untuk menjalani cerita ini bersamamu.
+
+With all my love,
+
+Your favorite person🤍`;
+
+        let typingIndex = 0;
+        let typingTimeout;
+        let isLetterOpened = false;
+
+        function openLoveLetter() {
+            if (isLetterOpened) return;
+            isLetterOpened = true;
+            playChime();
+
+            const envelopeBox = document.getElementById('envelope-box');
+            const envelopeWrapper = document.getElementById('envelope-wrapper');
+            const paperContainer = document.getElementById('letter-paper-container');
+
+            envelopeBox.classList.add('envelope-open');
+
+            setTimeout(() => {
+                envelopeWrapper.classList.add('hidden');
+                paperContainer.classList.remove('hidden');
+                setTimeout(() => {
+                    paperContainer.classList.remove('opacity-0', 'translate-y-6');
+                    startTypingLetter();
+                }, 50);
+            }, 550);
+        }
+
+        function closeLoveLetter() {
+            isLetterOpened = false;
+            clearTimeout(typingTimeout);
+
+            const envelopeBox = document.getElementById('envelope-box');
+            const envelopeWrapper = document.getElementById('envelope-wrapper');
+            const paperContainer = document.getElementById('letter-paper-container');
+
+            paperContainer.classList.add('opacity-0', 'translate-y-6');
+            setTimeout(() => {
+                paperContainer.classList.add('hidden');
+                envelopeWrapper.classList.remove('hidden');
+                envelopeBox.classList.remove('envelope-open');
+            }, 400);
+        }
+
+        function startTypingLetter() {
+            const target = document.getElementById('love-letter-text');
+            const cursor = document.getElementById('typing-cursor');
+            target.textContent = '';
+            typingIndex = 0;
+            cursor.style.display = 'inline-block';
+
+            function typeChar() {
+                if (typingIndex < letterContent.length) {
+                    target.textContent += letterContent.charAt(typingIndex);
+                    typingIndex++;
+                    typingTimeout = setTimeout(typeChar, 15);
+                } else {
+                    cursor.style.display = 'none';
+                }
+            }
+            typeChar();
+        }
+
+        function replayTyping() {
+            clearTimeout(typingTimeout);
+            startTypingLetter();
+        }
+
+        // --- 6. KIRIM PELUK VIRTUAL ---
+        function sendVirtualHug() {
+            playChime();
+            const toast = document.getElementById('hug-toast');
+            toast.classList.remove('hidden');
+
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 80,
+                    spread: 100,
+                    origin: { y: 0.8 },
+                    colors: ['#E11D48', '#FB7185', '#FDA4AF']
+                });
+            }
+        }
+    </script>
+</body>
+</html>
